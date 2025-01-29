@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="core (8)">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/TP1/core.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
