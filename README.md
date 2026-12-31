@@ -29,7 +29,13 @@
         <li><a href="#features--key-highlights">Features & Key Highlights</a></li>
       </ul>
     </li>
-    <li><a href="#architecture">Architecture</a></li>
+    <li>
+      <a href="#how-it-works">How It Works</a>
+      <ul>
+        <li><a href="#parts-of-the-simulation">Parts of the Simulation</a></li>
+        <li><a href="#life-of-a-prey">Life of a Prey</a></li>
+      </ul>
+    </li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -104,8 +110,10 @@ It is the final project of the *Modelling and Simulation of Natural Systems (Mod
 
 ---
 
-<!-- ARCHITECTURE -->
-## Architecture
+<!-- HOW IT WORKS -->
+## How It Works
+
+### Parts of the Simulation
 
 ```mermaid
 flowchart TD
