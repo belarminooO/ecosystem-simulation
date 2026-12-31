@@ -49,22 +49,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**Ecosystem Simulation** is a small living world. Zebras look for food, lions look for zebras, and the grass grows again after being eaten. The user chooses the initial populations and watches what happens: the prey may multiply until the food ends, the predators may starve, or both may find a temporary balance.
+
+The simulation joins three subjects. The terrain is a **cellular automaton**, the animals are **autonomous agents** with steering behaviours, and the populations follow **evolution**: each birth inherits the DNA of the parent with small mutations. Three live charts show the result of all these decisions.
+
+It is the final project of the *Modelling and Simulation of Natural Systems (Modelação e Simulação de Sistemas Naturais)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, developed from scratch in **2024/25** in collaboration with **Tiago Chinita**.
+
 <div align="center">
-  <a href="preview/demo.mp4"><img src="preview/demo.gif" alt="Ecosystem demo" width="800"></a>
+  <a href="preview/demo.mp4"><img src="preview/demo.webp" alt="Ecosystem: the prey population grows and changes the terrain" width="800"></a>
   <br>
   <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **Ecosystem Simulation**, an academic project developed from scratch in **2024/25** for the *Modelling and Simulation of Natural Systems (Modelação e Simulação de Sistemas Naturais)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Tiago Chinita**.
-
-The primary goal of this project is to combine cellular automata, autonomous agents and population dynamics in one interactive simulation.
-
 > [!NOTE]
 > The interface and the report are in Portuguese. The project was revised after the course to correct the movement across the world edges and add tests.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -78,13 +76,24 @@ The primary goal of this project is to combine cellular automata, autonomous age
 
 ### Features & Key Highlights
 
-**Living Terrain:** a cellular automaton creates obstacles, fertile land and food, which grows again after being eaten.
+**Living Terrain:** a cellular automaton creates obstacles, empty land, fertile land and food. Food that was eaten grows again after 10 to 20 seconds.
 
 **Autonomous Animals:** zebras wander, avoid obstacles and flee. Lions choose and chase the closest prey.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="preview/world-start.png" alt="First moments" width="390"><br><em>First moments</em></td>
+      <td align="center"><img src="preview/world-later.png" alt="Later: more prey and less food" width="390"><br><em>Later: more prey and less food</em></td>
+    </tr>
+  </table>
+</div>
 
 **Energy and Evolution:** moving costs energy and eating restores it. Animals with enough energy reproduce, and their offspring inherit a slightly mutated maximum speed.
 
 **Live Charts:** the total, predator and prey populations are plotted during the simulation.
+
+**Interactive Experiment:** add animals or change the maximum speeds while the simulation is running.
 
 **Configurable Start:** choose the initial number of animals.
 
@@ -92,6 +101,12 @@ The primary goal of this project is to combine cellular automata, autonomous age
   <img src="preview/start-screen.png" alt="Start screen" width="480">
   <br>
   <em>Start screen</em>
+</div>
+
+<div align="center">
+  <img src="preview/banner.png" alt="Banner of the simulation" width="800">
+  <br>
+  <em>Banner of the simulation</em>
 </div>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -120,6 +135,24 @@ flowchart TD
   <img src="preview/uml.png" alt="UML class diagram" width="800">
 </details>
 
+### Life of a Prey
+
+```mermaid
+flowchart TD
+    A[Spend energy] --> B{Energy left?}
+    B -- no --> X[Dies]
+    B -- yes --> C{Predator is close?}
+    C -- yes --> F[Flee]
+    C -- no --> W[Wander and avoid obstacles]
+    F & W --> E{Food in the cell?}
+    E -- yes --> G[Eat and gain energy]
+    E -- no --> R{Enough energy to reproduce?}
+    G --> R
+    R -- yes --> N[Child with mutated DNA]
+    R -- no --> A
+    N --> A
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -130,6 +163,8 @@ flowchart TD
 * **Toroidal distance:** in a world without edges, the shortest path may cross the border. Ignoring this kept most animals near the edges.
 * **Shared vectors:** changing a vector in place can silently change another agent.
 * **Balance is fragile:** small energy changes decide whether the predators survive.
+* **Combine simple behaviours:** a convincing animal is only the weighted sum of a few forces, such as wander, avoid and flee.
+* **Measure and do not guess:** the charts made it possible to understand why a population disappeared.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
