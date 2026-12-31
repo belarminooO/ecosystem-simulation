@@ -12,9 +12,9 @@
     <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/belarminooO/MSSN_TP3/issues">Report Bug</a>
+    <a href="https://github.com/belarminooO/ecosystem-simulation/issues">Report Bug</a>
     ·
-    <a href="https://github.com/belarminooO/MSSN_TP3/issues">Request Feature</a>
+    <a href="https://github.com/belarminooO/ecosystem-simulation/issues">Request Feature</a>
   </p>
 </div>
 
@@ -146,8 +146,8 @@ flowchart TD
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/belarminooO/MSSN_TP3.git
-   cd MSSN_TP3
+   git clone https://github.com/belarminooO/ecosystem-simulation.git
+   cd ecosystem-simulation
    ```
 2. Start the simulation
    ```bash
@@ -184,7 +184,7 @@ Choose the initial populations and press **Iniciar Simulação**.
 
 Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
 
-Project Link: [https://github.com/belarminooO/MSSN_TP3](https://github.com/belarminooO/MSSN_TP3)
+Project Link: [https://github.com/belarminooO/ecosystem-simulation](https://github.com/belarminooO/ecosystem-simulation)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
