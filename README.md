@@ -103,12 +103,6 @@ It is the final project of the *Modelling and Simulation of Natural Systems (Mod
   <em>Start screen</em>
 </div>
 
-<div align="center">
-  <img src="preview/banner.png" alt="Banner of the simulation" width="800">
-  <br>
-  <em>Banner of the simulation</em>
-</div>
-
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
