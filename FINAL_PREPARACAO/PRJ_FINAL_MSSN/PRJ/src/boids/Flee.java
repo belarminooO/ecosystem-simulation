@@ -1,5 +1,6 @@
 package boids;
 
+import physics.Body;
 import processing.core.PVector;
 
 public class Flee extends Behavior {
@@ -10,7 +11,12 @@ public class Flee extends Behavior {
 
 	@Override
 	public PVector getDesiredVelocity(Boid me) {
-		PVector vd = PVector.sub(me.eye.target.getPos(), me.pos);
-		return vd.mult(-1);
+		Body danger = me.eye.getNear(); // O mais proximo, e nao sempre o mesmo
+
+		if (danger == null) {
+			return new PVector();
+		}
+
+		return me.vectorTo(danger.getPos()).mult(-1);
 	}
 }

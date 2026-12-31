@@ -19,7 +19,7 @@ public class SimulationConfig extends JFrame {
 
 
         JPanel backgroundPanel = new JPanel() {
-            private Image backgroundImage = new ImageIcon("C:\\Users\\user\\Desktop\\FINAL_PREPARACAO\\PRJ_FINAL_MSSN\\PRJ\\src\\ECS.png").getImage();
+            private Image backgroundImage = new ImageIcon(SimulationConfig.class.getResource("/ECS.png")).getImage();
 
             @Override
             protected void paintComponent(Graphics g) {

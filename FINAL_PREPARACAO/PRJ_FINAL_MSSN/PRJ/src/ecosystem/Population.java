@@ -33,9 +33,9 @@ public class Population {
 
 	public Population(PApplet parent, SubPlot plt, Terrain terrain){
 
-		imgPrey = parent.loadImage("prey.png");
+		imgPrey = parent.loadImage("Prey.png");
 		images.add(imgPrey);
-		imgPredator = parent.loadImage("predator.png");
+		imgPredator = parent.loadImage("Predator.png");
 		images.add(imgPredator);
 
 
@@ -124,7 +124,7 @@ public class Population {
 	 */
 
 	private void nextTargetPredator(Animal predator) {
-		if (predator.getTarget().isDead()){
+		if (predator.getTarget() == null || predator.getTarget().isDead()){
 
 			targetAux = predator.getTarget();
 
@@ -138,7 +138,7 @@ public class Population {
 			predator.setEye(eye);
 			target = (Animal) predator.getEye().nextTarget();
 			predator.setTarget(target);
-		}else if(PVector.sub(predator.getPos(),predator.getTarget().getPos()).mag() > 15f){
+		}else if(predator.vectorTo(predator.getTarget().getPos()).mag() > 15f){
 			target = (Animal) predator.getEye().nextTarget();
 			predator.setTarget(target);
 		}
@@ -158,8 +158,6 @@ public class Population {
 			if (a instanceof Predator) {
 				if (getNumPrey() > 0) {
 					nextTargetPredator(a);
-				} else {
-					a.applyBehavior(dt, 0);
 				}
 			}
 		}
@@ -310,6 +308,7 @@ public class Population {
 	 * @return
 	 */
 	public float getMeanMaxSpeed() {
+		if (allAnimals.isEmpty()) return 0;
 		float sum = 0;
 		for (Animal a : allAnimals) {
 			sum += a.getDna().maxSpeed;
@@ -324,9 +323,10 @@ public class Population {
 	 */
 	public float getStdMaxSpeed() {
 		float mean = getMeanMaxSpeed();
+		if (allAnimals.isEmpty()) return 0;
 		float sum = 0;
 		for (Animal a : allAnimals) {
-			sum += Math.pow(a.getDna().maxSpeed - 2, 2);
+			sum += Math.pow(a.getDna().maxSpeed - mean, 2);
 		}
 		return (float) Math.sqrt(sum/allAnimals.size());
 	}

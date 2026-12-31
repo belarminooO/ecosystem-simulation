@@ -135,6 +135,22 @@ public class Boid extends Body {
         shape.endShape(PConstants.CLOSE);
     }
 
+    /**
+     * Vetor mais curto ate um ponto. O mundo e toroidal: quem sai por um lado entra pelo outro,
+     * por isso o caminho mais curto pode atravessar a borda.
+     */
+    public PVector vectorTo(PVector target) {
+        PVector r = PVector.sub(target, pos);
+        float w = (float) (window[1] - window[0]);
+        float h = (float) (window[3] - window[2]);
+
+        if (r.x > w / 2) r.x -= w;
+        if (r.x < -w / 2) r.x += w;
+        if (r.y > h / 2) r.y -= h;
+        if (r.y < -h / 2) r.y += h;
+        return r;
+    }
+
     public boolean isDead() {
         return dead;
     }

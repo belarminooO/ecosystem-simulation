@@ -70,7 +70,7 @@ public class Predator extends Animal{
 	public void eat(Terrain terrain, Animal target){
 		if (target != null) {
 			if (!(target.isDead())) {
-				float dist = PVector.dist(pos, target.getPos());
+				float dist = vectorTo(target.getPos()).mag();
 				if (dist < 3 * target.getRadius()) {
 					energy += WorldConstants.ENERGY_FROM_PREY;
 					target.setDead(true);

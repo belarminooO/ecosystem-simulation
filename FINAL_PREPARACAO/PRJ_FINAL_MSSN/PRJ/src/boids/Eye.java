@@ -25,7 +25,7 @@ public class Eye {
 	public Eye(Boid me, Eye eye) {
 		allTrackingBodies = eye.allTrackingBodies;
 		this.me = me;
-		target = eye.getRandomTarget();
+		if(allTrackingBodies.size() > 0) target = eye.getRandomTarget();
 	}
 
 	public Body getNear() {
@@ -33,9 +33,9 @@ public class Eye {
 			return null;
 		}
 		Body t = allTrackingBodies.get(0);
-		float dist = (PVector.sub(me.getPos(), t.getPos())).mag();
+		float dist = me.vectorTo(t.getPos()).mag();
 		for (Body b : allTrackingBodies) {
-			float dif =(PVector.sub(me.getPos(), b.getPos())).mag() ;
+			float dif =me.vectorTo(b.getPos()).mag() ;
 			if(dif < dist) {
 				dist = dif;
 				t = b;
@@ -60,9 +60,9 @@ public class Eye {
 
 		Body body = allTrackingBodies.get(0);
 
-		float dist = PVector.sub(me.getPos(), body.getPos()).mag();
+		float dist = me.vectorTo(body.getPos()).mag();
 		for (Body aux : allTrackingBodies){
-			float newdist =  PVector.sub(me.getPos(),aux.getPos()).mag();
+			float newdist =  me.vectorTo(aux.getPos()).mag();
 
 			if (newdist < dist){
 				dist =  newdist;
@@ -87,7 +87,7 @@ public class Eye {
 	}
 
 	private boolean inSight(PVector t, float maxDistance, float maxAngle) {
-		PVector r = PVector.sub(t,  me.getPos());
+		PVector r = me.vectorTo(t);
 		float d = r.mag();
 		float angle = PVector.angleBetween(r, me.getVel());
 		return ((d>0) && (d< maxDistance) && (angle < maxAngle));

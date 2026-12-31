@@ -28,9 +28,9 @@ public class TestEcosystemAPP implements IProcessingApp {
 	private float[] Viewport = {0f, 0f, .7f, 1f};
 
 
-	private double[] winGraph1 = {0, timeDuration, 0, 2 * refPrey};
+	private double[] winGraph1 = {0, timeDuration, 0, 2 * refPopulation};
 	private double[] winGraph2 = {0, timeDuration, 0, 2 * refPred};
-	private double[] winGraph3 = {0, timeDuration, 0, 2 * refPopulation};
+	private double[] winGraph3 = {0, timeDuration, 0, 2 * refPrey};
 
 
 
@@ -68,9 +68,9 @@ public class TestEcosystemAPP implements IProcessingApp {
 		pltGraph2 = new SubPlot(winGraph2, viewGraph2, p.width, p.height);
 		pltGraph3 = new SubPlot(winGraph3, viewGraph3, p.width, p.height);
 
-		tg1 = new TimeGraph(p, pltGraph1, p.color(255, 0, 0), refPrey);
+		tg1 = new TimeGraph(p, pltGraph1, p.color(255, 0, 0), refPopulation);
 		tg2 = new TimeGraph(p, pltGraph2, p.color(255, 0, 0), refPred);
-		tg3 = new TimeGraph(p, pltGraph3, p.color(255, 0, 0), refPopulation);
+		tg3 = new TimeGraph(p, pltGraph3, p.color(255, 0, 0), refPrey);
 
 //		tg1 = new TimeGraph(p, pltGraph1, p.color(255, 0, 0), refPopulation);
 //		tg2 = new TimeGraph(p, pltGraph2, p.color(255, 0, 0), refMeanMaxSpeed);
@@ -93,16 +93,22 @@ public class TestEcosystemAPP implements IProcessingApp {
 
 	@Override
 	public void mousePressed(PApplet p) {
+		resetGraphs(p);
+	}
+
+	private void resetGraphs(PApplet p) {
 		winGraph1[0] = timer;
 		winGraph1[1] = timer + timeDuration;
 		pltGraph1 = new SubPlot(winGraph1, viewGraph1, p.width, p.height);
-		tg1 = new TimeGraph(p, pltGraph1, p.color(255, 0, 0), refPrey);
+		tg1 = new TimeGraph(p, pltGraph1, p.color(255, 0, 0), refPopulation);
 		winGraph2[0] = timer;
 		winGraph2[1] = timer + timeDuration;
+		pltGraph2 = new SubPlot(winGraph2, viewGraph2, p.width, p.height);
 		tg2 = new TimeGraph(p, pltGraph2, p.color(255, 0, 0), refPred);
 		winGraph3[0] = timer;
 		winGraph3[1] = timer + timeDuration;
-		tg3 = new TimeGraph(p, pltGraph3, p.color(255, 0, 0), refPopulation);
+		pltGraph3 = new SubPlot(winGraph3, viewGraph3, p.width, p.height);
+		tg3 = new TimeGraph(p, pltGraph3, p.color(255, 0, 0), refPrey);
 	}
 
 	@Override
@@ -213,6 +219,10 @@ public class TestEcosystemAPP implements IProcessingApp {
 
 
 
+			// Quando o grafico chega ao fim, comeca uma nova janela de tempo
+			if (timer > winGraph1[1]) {
+				resetGraphs(p);
+			}
 			tg1.plot(timer, population.getNumAnimals());
 			tg2.plot(timer, population.getNumPred());
 			tg3.plot(timer, population.getNumPrey());
