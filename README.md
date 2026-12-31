@@ -61,9 +61,6 @@ It is the final project of the *Modelling and Simulation of Natural Systems (Mod
   <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-> [!NOTE]
-> The interface and the report are in Portuguese. The project was revised after the course to correct the movement across the world edges and add tests.
-
 ### Built With
 
 * ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
